@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 4%;
+    --foreground: 210 40% 98%;
+
+    --muted: 222 14% 15%;
+    --muted-foreground: 215 12% 72%;
+
+    --card: 222 30% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --primary: 47 95% 55%;
+    --primary-foreground: 222 47% 3%;
+
+    --ring: 210 98% 50%;
+    --border: 222 15% 18%;
+    --input: 222 15% 18%;
+
+    --radius: 12px;
+  }
+
+  .dark {
+    --background: 222 47% 4%;
+    --foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --card: 222 30% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --primary: 47 95% 55%;
+    --primary-foreground: 222 47% 4%;
+
+    --ring: 210 98% 50%;
+    --border: 222 15% 18%;
+    --input: 222 15% 18%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+    outline-color: hsl(var(--ring) / 0.5);
+  }
+  
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+
+  /* Typography defaults - removed to prevent conflicts with component-specific styles */
+
+  .lead {
+    @apply text-base md:text-lg;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .small {
+    @apply text-sm;
+    color: hsl(var(--muted-foreground));
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border shadow-sm;
+    border-color: hsl(var(--border));
+    background-color: hsl(var(--card));
+  }
+
+  .soft-panel {
+    @apply rounded-2xl border;
+    background-color: hsl(var(--muted) / 0.35);
+    border-color: hsl(var(--border));
+  }
+}
+
+@layer utilities {
+  .animate-accordion-down {
+    animation: accordion-down 0.2s ease-out;
+  }
+  
+  .animate-accordion-up {
+    animation: accordion-up 0.2s ease-out;
+  }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
